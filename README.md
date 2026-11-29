@@ -25,9 +25,12 @@ Providers stay in the consuming program (convergence section 4a):
 - The idempotency check and the send are not atomic. Two concurrent requests with the same key can both reach a channel. Consumers that need a hard guarantee must serialise sends per key.
 - There is no dependency-injection adapter (`AddCdax...`) yet. The readiness checklist (doc 85 3b, item 4) is open.
 - Approval decisions do not return to the caller yet. Doc 94 says they should; the return path is an open question there.
-- No licence file. The owner has not chosen the module licence yet.
 - No `Cdax.Core` dependency yet. The library will take one when `Cdax.Core` is available as a package.
 - Namespace `Cdax.Notifications`. The repository and project are named `Module.Notifications`. The owner should confirm the namespace.
+
+## Licence
+
+AGPL-3.0-only, the same licence as the Bazaar repository (see `LICENSE`).
 
 ## Build and test
 
