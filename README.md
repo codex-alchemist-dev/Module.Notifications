@@ -137,12 +137,16 @@ Providers and their dependencies stay in your program: mail back ends, push prov
 
 AGPL-3.0-only (see `LICENSE`).
 
+## Targets
+
+The day-zero rule: the latest LTS (net10.0) and the latest stable (net11.0) are required, and the net12 preview is advisory. Consumers on either required target can reference the package unchanged.
+
 ## Build and test
 
 ```
 dotnet build Module.Notifications.slnx -c Release
-dotnet run --project tests/Module.Notifications.Tests -c Release
+dotnet run --project tests/Module.Notifications.Tests -c Release -f net11.0
 dotnet format Module.Notifications.slnx --verify-no-changes
 ```
 
-The SDK is pinned in `global.json` (.NET 11). Tests use xUnit v3 on Microsoft.Testing.Platform. CI runs on .NET 11 (required) and on .NET 12 preview (advisory).
+The SDK is pinned in `global.json` (.NET 11). The library targets `net10.0` (LTS) and `net11.0` (stable). Run the tests on either with `-f net10.0` or `-f net11.0`. Tests use xUnit v3 on Microsoft.Testing.Platform. CI runs both targets (required) and .NET 12 preview (advisory).
