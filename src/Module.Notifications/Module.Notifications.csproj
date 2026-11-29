@@ -3,5 +3,6 @@
     <TargetFramework>net11.0</TargetFramework>
     <Description>Channel-neutral notification contracts: a channel registry, content-free wake requests, approval cards and idempotent delivery receipts.</Description>
     <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 </Project>

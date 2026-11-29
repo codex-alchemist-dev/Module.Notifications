@@ -1,0 +1,54 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-format:
+    name: build, test and format (net11, required)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up .NET SDK from global.json
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build (Release, warnings as errors)
+        run: dotnet build Module.Notifications.slnx -c Release
+      - name: Test
+        run: dotnet run --project tests/Module.Notifications.Tests -c Release
+      - name: Format check
+        run: dotnet format Module.Notifications.slnx --verify-no-changes
+
+  net12-preview-advisory:
+    name: build and test on net12 preview (advisory)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up .NET 12 preview SDK, if it is available
+        id: sdk
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '12.0.x'
+          dotnet-quality: preview
+        continue-on-error: true
+      - name: Build and test with the preview SDK
+        if: steps.sdk.outcome == 'success'
+        run: |
+          rm -f global.json
+          dotnet build Module.Notifications.slnx -c Release
+          dotnet run --project tests/Module.Notifications.Tests -c Release
+      - name: Note when no preview SDK is available
+        if: steps.sdk.outcome != 'success'
+        run: echo "No net12 preview SDK on this runner; advisory job skipped."
