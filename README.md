@@ -139,7 +139,7 @@ AGPL-3.0-only (see `LICENSE`).
 
 ## Targets
 
-The day-zero rule: the latest LTS (net10.0) and the latest stable (net11.0) are required, and the net12 preview is advisory. Consumers on either required target can reference the package unchanged.
+The day-zero rule: the current stable (net11.0) is required, and the net12 preview is advisory.
 
 ## Build and test
 
@@ -149,4 +149,4 @@ dotnet run --project tests/Module.Notifications.Tests -c Release -f net11.0
 dotnet format Module.Notifications.slnx --verify-no-changes
 ```
 
-The SDK is pinned in `global.json` (.NET 11). The library targets `net10.0` (LTS) and `net11.0` (stable). Run the tests on either with `-f net10.0` or `-f net11.0`. Tests use xUnit v3 on Microsoft.Testing.Platform. CI runs both targets (required) and .NET 12 preview (advisory).
+The SDK is pinned in `global.json` (.NET 11). The library targets `net11.0` (stable). Tests use xUnit v3 on Microsoft.Testing.Platform. CI runs net11.0 (required) and the .NET 12 preview (advisory).
